@@ -214,6 +214,16 @@
 
             <h3>Enhanced Generic Depth Add-on</h3>
             <p>With the <strong>Full Add-on Support</strong> build, Depth3D comes with the <strong>Enhanced Generic Depth</strong> (GDM) add-on, a more reliable replacement for ReShade's built-in Generic Depth. It works in <strong>Inject Mode</strong>: GPU Selector adds it to every launch and switches the built-in Generic Depth off for that launch. A ReShade installed into a game folder with the setup wizard does not get it. See <a href="#depth3d-setup">Setting Up Depth3D</a>.</p>
+            <p>Getting the latest GDM also gets the latest <strong>Overwatch.fxh</strong> and <strong>Sentinel.fxh</strong>, the per-game settings it reads.</p>
+
+            <h3 id="auto-depth">Auto Depth for Other Shaders</h3>
+            <p>With Depth3D or GDM installed, other ReShade shaders that use depth (like ambient occlusion or depth of field) get help too:</p>
+            <ul>
+                <li><strong>Normal or Reversed depth:</strong> picked for each game from its Overwatch.fxh profile. In ReShade, <code>RESHADE_DEPTH_INPUT_IS_REVERSED</code> shows <strong>2</strong>, which means Auto</li>
+                <li><strong>Exact depth fit:</strong> with GDM, depth lines up even when a game draws into a bigger depth buffer than the screen. This only runs while ReShade's depth scale and offsets are left at their defaults</li>
+                <li><strong>Your settings win:</strong> set it to <strong>0</strong> (Normal) or <strong>1</strong> (Reversed), or change the depth scale or offsets, and GPU Selector leaves them alone</li>
+            </ul>
+            <p>Uninstall both Depth3D and GDM and ReShade.fxh goes back to stock. A ReShade.fxh you edited by hand is never changed.</p>
 
             <p><a href="https://github.com/BlueSkyDefender/Depth3D">View on GitHub</a></p>
         </div>
