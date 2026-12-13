@@ -152,6 +152,33 @@
             <h3>Tutorial Skip</h3>
             <p>ReShade's first-launch tutorial is automatically skipped in Inject Mode, so you won't be interrupted by the setup popup on your first game launch.</p>
 
+            <h3 id="quick-inject">Quick Inject</h3>
+            <p>A small arrow at the top left of the Games, Emu and Mods pages. Click it to see the inject mode buttons and switch modes without opening the ReShade card. Right-click it to go to the ReShade card. It shows once a ReShade version is downloaded.</p>
+
+            <h3 id="no-reshade">One Game Without ReShade</h3>
+            <p>Right-click the game and choose <strong>Always Launch Without ReShade</strong>. It starts without ReShade, even while Inject Mode is on. Choose <strong>Launch With ReShade Again</strong> to undo it.</p>
+
+            <h3 id="overlay-guard">Overlay Guard (Discord)</h3>
+            <p>Discord's overlay can crash games that use ReShade, mostly Vulkan and OpenGL games. When Discord is open and you start one of these games, GPU Selector asks:</p>
+            <ul>
+                <li><strong>Block Discord:</strong> Keeps Discord's overlay out of this game. Discord itself keeps working</li>
+                <li><strong>Do it yourself:</strong> Shows how to turn off the Discord or Steam overlay</li>
+                <li><strong>Continue anyway:</strong> Starts the game as it is</li>
+            </ul>
+            <p>Tick <strong>Remember for this game</strong> to skip the question next time. You can also switch it in <strong>Manage Add-on Games</strong> (<strong>Overlay Guard</strong>). Needs the Full Add-on build.</p>
+            <div class="note">
+                <strong>Steam overlay:</strong> GPU Selector can't block it. Turn it off in Steam. <strong>Do it yourself</strong> shows how.
+            </div>
+
+            <h3 id="memory-fix">32 Bit Games: 4 GB Memory and Memory Fix</h3>
+            <p>Old 32 bit games can only use 2 GB of memory. With ReShade they can run out and crash. When you start one with ReShade, GPU Selector asks:</p>
+            <ul>
+                <li><strong>Allow 4 GB:</strong> Lets the game use 4 GB. This changes the game's exe and keeps a backup. If the game does not start after that, the exe is put back</li>
+                <li><strong>Fix it:</strong> For games whose exe can't be changed. ReShade's shaders are built in GPU Selector instead of in the game. Keep GPU Selector open while you play</li>
+                <li><strong>Not now:</strong> Starts the game as it is</li>
+            </ul>
+            <p>Both are also in the game's icon menu (click the game's icon): <strong>4 GB Memory</strong> and <strong>Memory Fix</strong>. Memory Fix works for DirectX games and needs the Full Add-on build.</p>
+
             <h3>Additional UI in Inject Mode</h3>
             <p>When Inject Mode is active, several extra buttons appear on the ReShade card:</p>
             <ul>
@@ -376,7 +403,7 @@
         </div>
 
         <!-- ═══════════════════════════════════════════ -->
-        <h2>RE Engine Anti-Tamper Bypass</h2>
+        <h2 id="re-engine-anti-tamper-bypass">RE Engine Anti-Tamper Bypass</h2>
         <div class="section-content">
             <p>Found in the <strong>Settings</strong> tab, this feature enables ReShade compatibility with Capcom RE Engine games that use anti-tamper protection.</p>
 

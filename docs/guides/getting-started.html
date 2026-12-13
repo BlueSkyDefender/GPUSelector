@@ -66,15 +66,20 @@
         <div class="section-content">
             <h3>GPUs (Tab 1)</h3>
             <p>Shows all detected graphics cards on your system with hardware details including real EDID monitor names, connection type (HDMI, DisplayPort, etc.), refresh rate with VRR-aware reporting, and HDR capability/status. This is your overview of available GPU hardware.</p>
+            <ul>
+                <li><strong>Compact list:</strong> Click the three lines button at the top right. Right-click it for more: start from the bottom, hide the numbers, show hidden cards</li>
+                <li><strong>Hide a card:</strong> Right-click it and choose <strong>Hide this card</strong>. It still works everywhere else</li>
+                <li><strong>Background programs:</strong> With more than one card, a line shows programs that can run on another card (<a href="#background-programs">more</a>)</li>
+            </ul>
 
             <h3>Games (Tab 2)</h3>
-            <p>Your game library. Each game card has a GPU selector, force method dropdown, and launch button. Right-click a game card for additional options: Game Info, Launch Options, Open Game Folder, Copy Path, Multi-Launch toggle, and Uninstall ReShade.</p>
+            <p>Your game library. Each game card has a GPU selector, force method dropdown, and launch button. Right-click a game card for more options (<a href="#right-click">see below</a>). Click the <strong>HDR</strong> tag to turn on HDR for that game (<a href="#hdr">more</a>).</p>
 
             <h3>Emulators (Tab 3)</h3>
             <p>Manage emulators with ROM folder scanning. Add custom emulators, scan for installed ones, or download popular emulators directly. Each emulator gets its own ROM path, platform, and launch configuration.</p>
 
             <h3>Apps (Tab 4)</h3>
-            <p>Two modes: <strong>Browse Apps</strong> shows non-game applications detected during scanning. <strong>Running</strong> mode shows currently active windows with borderless gaming features. Make any window borderless fullscreen, pin it on top, move it between monitors, and save window profiles. Right-click the Apps tab to switch modes.</p>
+            <p>Two modes: <strong>Browse Apps</strong> shows non-game applications detected during scanning. <strong>Running</strong> mode shows currently active windows with borderless gaming features. Make any window borderless fullscreen, pin it on top, move it between monitors, and save window profiles. Right-click the Apps tab to switch modes. The three lines icon left of <strong>Sort</strong> opens <a href="#background-programs">Background Programs</a>.</p>
 
             <h3>Mods (Tab 5)</h3>
             <p>Three switchable views: <strong>Modding Utilities</strong> for built-in tools (ReShade, Depth3D, CShade, DXVK, VKD3D-Proton, dgVoodoo2, WineD3D, Zink), <strong>Modding Cards</strong> for mod cards (<a href="modding-cards.html">guide</a>), and <strong>Modding Codex</strong> for a curated database of community game projects. See the <a href="modding-tools.html">Modding Tools guide</a>.</p>
@@ -96,6 +101,17 @@
             <div class="tip">
                 <strong>Tip:</strong> GPU Selector remembers your GPU selection, force method, Skip Launcher, and Direct Launch choices per game. All settings persist between app restarts. Next time you just click Launch.
             </div>
+        </div>
+
+        <h2 id="hdr">HDR for One Game</h2>
+        <div class="section-content">
+            <p>Click the <strong>HDR</strong> tag on a game card. Each click goes to the next step:</p>
+            <ol>
+                <li><strong>Grey:</strong> Off</li>
+                <li><strong>HDR:</strong> Windows HDR turns on when the game starts</li>
+                <li><strong>Auto HDR:</strong> HDR plus Windows Auto HDR (DirectX 10 to 12 games)</li>
+            </ol>
+            <p>Windows goes back to how it was when the game closes.</p>
         </div>
 
         <h2 id="launchers">Games That Start Through a Launcher (MMOs)</h2>
@@ -147,6 +163,8 @@
                 <li><strong>Re-extract from EXE:</strong> Re-scan the game executable for its embedded icon</li>
                 <li><strong>Browse for EXE:</strong> Pick a different .exe file to extract an icon from</li>
                 <li><strong>Reset to Default:</strong> Return to the auto-detected icon</li>
+                <li><strong>4 GB Memory:</strong> (32 bit games) Let the game use 4 GB of memory instead of 2 GB (<a href="modding-tools.html#memory-fix">more</a>)</li>
+                <li><strong>Memory Fix:</strong> (32 bit games) Build ReShade's shaders outside the game, so it does not run out of memory</li>
             </ul>
 
             <div class="note">
@@ -154,7 +172,7 @@
             </div>
         </div>
 
-        <h2>Right-Click Context Menu</h2>
+        <h2 id="right-click">Right-Click Context Menu</h2>
         <div class="section-content">
             <p>Right-click any game card for quick access to:</p>
             <ul>
@@ -166,6 +184,7 @@
                 <li><strong>Set Launcher:</strong> Start this game from its launcher (<a href="#launchers">MMOs</a>)</li>
                 <li><strong>Add to Play Next:</strong> Your own list of games to play, in order. Click the arrows next to <strong>Sort</strong> to see it</li>
                 <li><strong>Hide Game:</strong> Take a game off the list. Click the eye next to <strong>Sort</strong> to see hidden games</li>
+                <li><strong>Always Launch Without ReShade:</strong> (Inject Mode) Start this game without ReShade. <strong>Launch With ReShade Again</strong> undoes it</li>
                 <li><strong>Set EAC Game Exe:</strong> (EAC games only) Select the direct executable to bypass the launcher</li>
                 <li><strong>Proxy Uninstaller:</strong> Remove ReShade, or other programs' DLLs, from this game (<a href="modding-tools.html#removing-mods">more</a>)</li>
             </ul>
@@ -238,6 +257,20 @@
 
             <div class="tip">
                 <strong>Settings:</strong> Under Settings &rarr; Running Windows, you can enable auto-refresh of the window list, filter to only show scanned apps, and toggle auto-apply for saved profiles.
+            </div>
+        </div>
+
+        <h2 id="background-programs">Background Programs</h2>
+        <div class="section-content">
+            <p>Browsers, chat apps and launchers often run while you play. With more than one card, they can use another card, so your main card stays free for the game.</p>
+            <ol>
+                <li>On the <strong>Apps</strong> tab, click the three lines icon left of <strong>Sort</strong></li>
+                <li>Pick a card for a program, or click <strong>Use suggested cards</strong> to set them all</li>
+                <li>Restart those programs, so they move</li>
+            </ol>
+            <p><strong>Put back</strong> undoes it. Programs marked <strong>You pick</strong> are only moved by you.</p>
+            <div class="tip">
+                <strong>Tip:</strong> The GPUs tab shows how many programs were found and set. Click that line to open the list.
             </div>
         </div>
 
@@ -363,6 +396,7 @@
         <div class="section-content">
             <p>If you get stuck, try searching for what you need in Settings. You might be surprised who shows up to lend a hand...</p>
             <ul>
+                <li>Click the <strong>book</strong> at the bottom left of the app. It opens these guides, and marks the page for the tab you are on</li>
                 <li>Check the <a href="faq.html">FAQ</a> for common questions</li>
                 <li><a href="https://github.com/BlueSkyDefender/GPUSelector/issues">Report a bug</a> on GitHub</li>
                 <li><a href="feature-requests.html">Request a feature</a></li>
