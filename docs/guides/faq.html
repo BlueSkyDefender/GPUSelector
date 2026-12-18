@@ -73,6 +73,9 @@
                 <li>Try <strong>Disable Device</strong> method (requires admin). This is the most reliable method since it physically hides other GPUs</li>
             </ol>
 
+            <h3>Can VK: Hide ICD pick between two cards from the same maker?</h3>
+            <p>No. It only picks the maker (AMD, NVIDIA or Intel). It asks for admin once. See <a href="gpu-forcing.html">Vulkan: Hide ICD</a>.</p>
+
             <h3>What happened to the vkconfig and Monitor Switch methods?</h3>
             <p>These were removed in v1.2.5 to simplify the force method options. Vulkan ICD driver selection is now handled automatically for all methods. Games that used the removed methods are automatically migrated to the best alternative.</p>
 
@@ -99,6 +102,9 @@
 
             <h3>GPU Selector starts the wrong exe (like a bonus app). What do I do?</h3>
             <p>Update to v1.3.2, which skips bonus apps. In Inject Mode you can also click <strong>Browse...</strong> before launch and pick the game's exe.</p>
+
+            <h3>A game has the wrong exe, icon or DirectX version. What do I do?</h3>
+            <p>Update GPU Selector and press <code>R</code> to rescan once. It now reads Steam's new game info, and the DirectX version from the game's own exe.</p>
 
             <h3>My MMO won't start or log in. What do I do?</h3>
             <p>It needs its launcher. Right-click the game and choose <strong>Set Launcher...</strong> (<a href="getting-started.html#launchers">steps</a>).</p>
@@ -146,6 +152,9 @@
             <h3>What's the difference between DXVK and dgVoodoo2?</h3>
             <p><strong>DXVK</strong> translates DX8-11 to Vulkan for performance gains on modern hardware. <strong>dgVoodoo2</strong> translates very old APIs (DX1-9, 3dfx Glide) to D3D11/12 for compatibility. Use DXVK for DX9-11 performance, use dgVoodoo2 for ancient games that won't run otherwise.</p>
 
+            <h3>Depth3D shows no depth in a dgVoodoo2 game. What do I do?</h3>
+            <p>In dgVoodoo2's own settings, open the <strong>DirectXExt</strong> tab and set <strong>Depth buffers</strong> to <strong>Force 24 bit as min</strong>.</p>
+
             <h3>Can I stack multiple translation layers?</h3>
             <p>Yes, in some cases. For example, you can use dgVoodoo2 (old DX to DX11) + DXVK (DX11 to Vulkan) to run a very old game through Vulkan. Install dgVoodoo2 first, then DXVK.</p>
 
@@ -180,10 +189,21 @@
         <h2>Apps / Borderless Gaming</h2>
         <div class="section-content">
             <h3>How do I make a game borderless fullscreen?</h3>
-            <p>Right-click the <strong>Apps</strong> tab and switch to <strong>Running</strong> mode. Find your game in the list and click <strong>Make Borderless</strong>. The window will become a borderless fullscreen window.</p>
+            <ol>
+                <li>Right-click the <strong>Apps</strong> tab and pick <strong>Running</strong></li>
+                <li>Find your game in the list</li>
+                <li>In the <strong>Window</strong> row, click <strong>Borderless Fullscreen</strong> (or <strong>Borderless, Same Size</strong> to keep its size)</li>
+            </ol>
+            <p><strong>Normal</strong> undoes it. See <a href="getting-started.html#borderless">Borderless Gaming</a>.</p>
+
+            <h3>My game won't stay borderless. What do I do?</h3>
+            <p>GPU Selector makes it borderless again if it puts its borders back. If it still fights, tick <strong>Stubborn game fix</strong>. If the game is in exclusive fullscreen, switch it to windowed in its own settings.</p>
+
+            <h3>Where is Pin on Top?</h3>
+            <p>Under <strong>More Options</strong> on the window's card, next to <strong>Lock Cursor</strong>.</p>
 
             <h3>What does the Running mode in the Apps tab do?</h3>
-            <p>It shows all currently running windows and lets you apply borderless gaming features: make any window borderless fullscreen, pin windows on top, move between monitors, and save window position/size profiles that auto-apply.</p>
+            <p>It shows all currently running windows and lets you apply borderless gaming features: make any window borderless (fullscreen or same size), pin windows on top, move between monitors, and save window position/size profiles that auto-apply.</p>
 
             <h3>Can I save window settings so they auto-apply?</h3>
             <p>Yes. Save a window profile in Running mode, then enable <strong>Auto-apply saved profiles</strong> in Settings &rarr; Running Windows. Your saved settings will be restored automatically when the app opens.</p>

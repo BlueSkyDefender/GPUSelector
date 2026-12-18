@@ -243,17 +243,39 @@
             <p>After downloading and installing an emulator, click <strong>Scan</strong> to auto-detect it.</p>
         </div>
 
-        <h2>Borderless Gaming (Apps Tab)</h2>
+        <h2 id="borderless">Borderless Gaming (Apps Tab)</h2>
         <div class="section-content">
             <p>The Apps tab has a <strong>Running</strong> mode for controlling active windows. Right-click the <strong>Apps</strong> tab to switch between Browse Apps and Running mode.</p>
 
-            <h3>What You Can Do</h3>
+            <h3>Make a Game Borderless</h3>
+            <ol>
+                <li>Right-click the <strong>Apps</strong> tab and pick <strong>Running</strong></li>
+                <li>Find your game in the list</li>
+                <li>In the <strong>Window</strong> row, click <strong>Borderless Fullscreen</strong>, or <strong>Borderless, Same Size</strong> to keep its size</li>
+                <li>Click <strong>Normal</strong> to undo it</li>
+            </ol>
+            <p>The lit button shows the mode the window is in now.</p>
+
+            <h3>What Else You Can Do</h3>
             <ul>
-                <li><strong>Make Borderless:</strong> Convert any windowed game or app into a borderless fullscreen window</li>
-                <li><strong>Pin on Top:</strong> Keep a window always visible above other windows</li>
+                <li><strong>Stubborn game fix:</strong> Tick it for a game that fights the change</li>
+                <li><strong>Pin on Top:</strong> In <strong>More Options</strong>. Keeps a window above other windows. A pinned window that fills its monitor lets go while you use another app on that monitor</li>
+                <li><strong>Lock Cursor:</strong> In <strong>More Options</strong>. Keeps the mouse in the game. It lets go when the game is not in front or closes</li>
                 <li><strong>Move to Monitor:</strong> Send a window to a different display</li>
-                <li><strong>Save Profiles:</strong> Save window position, size, and state. Enable auto-apply in Settings to restore them automatically.</li>
+                <li><strong>Normal size:</strong> The card shows the window's normal size. <strong>Forget</strong> clears it</li>
+                <li><strong>Restore:</strong> Puts the window back exactly as it was, also maximized windows</li>
+                <li><strong>Save Profiles:</strong> Save window position, size, and state. With <strong>Auto-apply saved profiles</strong> on in Settings, they are used when that app opens</li>
             </ul>
+
+            <div class="tip">
+                <strong>Stays borderless:</strong> If a game puts its borders back or leaves its monitor, GPU Selector makes it borderless again.
+            </div>
+
+            <div class="note">
+                <strong>Exclusive fullscreen:</strong> Borderless can't work then, and GPU Selector tells you once. Switch the game to windowed in its own settings.
+            </div>
+
+            <p>Closing a window from the list, and <strong>Clear saved state</strong>, ask you first.</p>
 
             <div class="tip">
                 <strong>Settings:</strong> Under Settings &rarr; Running Windows, you can enable auto-refresh of the window list, filter to only show scanned apps, and toggle auto-apply for saved profiles.

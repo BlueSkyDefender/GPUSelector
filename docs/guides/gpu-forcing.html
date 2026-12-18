@@ -44,7 +44,7 @@
                 <tr><th>Method</th><th>APIs</th><th>Requirements</th><th>Best For</th></tr>
                 <tr><td><strong>Win GPU Pref</strong></td><td>DX9 to DX12, OpenGL</td><td>None</td><td>Most games</td></tr>
                 <tr><td><strong>Disable Device</strong></td><td>All APIs</td><td>Admin rights</td><td>Universal fallback for any game</td></tr>
-                <tr><td><strong>VK: Hide ICD</strong></td><td>Vulkan</td><td>None</td><td>Vulkan games</td></tr>
+                <tr><td><strong>VK: Hide ICD</strong></td><td>Vulkan</td><td>One admin prompt</td><td>Vulkan games</td></tr>
             </table>
 
             <div class="tip">
@@ -85,8 +85,10 @@
             <p>Temporarily hides the Vulkan ICD (Installable Client Driver) files for GPUs you don't want the game to see.</p>
             <ul>
                 <li><strong>Works with:</strong> Vulkan games only</li>
-                <li><strong>Requires:</strong> No special requirements</li>
-                <li><strong>How it works:</strong> Renames the ICD JSON files so the Vulkan loader can't find them. Files are restored after the game exits. The ICD Hide Delay setting controls timing.</li>
+                <li><strong>Requires:</strong> One admin prompt</li>
+                <li><strong>Picks a GPU maker:</strong> AMD, NVIDIA or Intel. It can't pick between two cards from the same maker</li>
+                <li><strong>How it works:</strong> The other makers' Vulkan drivers are hidden, and come back after the game exits. Works with today's NVIDIA and AMD drivers. The ICD Hide Delay setting controls timing.</li>
+                <li><strong>Inject Mode:</strong> They stay hidden until the game closes, so games started through Steam or a launcher still pick the right GPU</li>
             </ul>
         </div>
 

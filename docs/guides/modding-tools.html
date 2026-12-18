@@ -177,7 +177,8 @@
                 <li><strong>Fix it:</strong> For games whose exe can't be changed. ReShade's shaders are built in GPU Selector instead of in the game. Keep GPU Selector open while you play</li>
                 <li><strong>Not now:</strong> Starts the game as it is</li>
             </ul>
-            <p>Both are also in the game's icon menu (click the game's icon): <strong>4 GB Memory</strong> and <strong>Memory Fix</strong>. Memory Fix works for DirectX games and needs the Full Add-on build.</p>
+            <p>Both are also in the game's icon menu (click the game's icon): <strong>4 GB Memory</strong> and <strong>Memory Fix</strong>. Memory Fix works for DirectX games and needs the Full Add-on build. If it can't work for a game, it tells you why.</p>
+            <p><strong>4 GB Memory</strong> also works for games that start from a small launcher exe. Turn it <strong>Off</strong> and the game's exe is put back exactly as it was.</p>
 
             <h3>Additional UI in Inject Mode</h3>
             <p>When Inject Mode is active, several extra buttons appear on the ReShade card:</p>
@@ -248,6 +249,7 @@
             <ul>
                 <li><strong>Normal or Reversed depth:</strong> picked for each game from its Overwatch.fxh profile. In ReShade, <code>RESHADE_DEPTH_INPUT_IS_REVERSED</code> shows <strong>2</strong>, which means Auto</li>
                 <li><strong>Exact depth fit:</strong> with GDM, depth lines up even when a game draws into a bigger depth buffer than the screen. This only runs while ReShade's depth scale and offsets are left at their defaults</li>
+                <li><strong>Depth fit for every shader:</strong> GDM's <strong>Share the fit with every shader</strong> (under <strong>Depth Buffer Fit</strong>) gives every shader depth that is already fitted to the part of the screen the game draws. So shader packs that don't use ReShade's depth settings get the right depth too. Works in DirectX 10, 11, 12 and Vulkan</li>
                 <li><strong>Your settings win:</strong> set it to <strong>0</strong> (Normal) or <strong>1</strong> (Reversed), or change the depth scale or offsets, and GPU Selector leaves them alone</li>
             </ul>
             <p>Uninstall both Depth3D and GDM and ReShade.fxh goes back to stock. A ReShade.fxh you edited by hand is never changed.</p>
@@ -279,7 +281,7 @@
             <p><a href="https://github.com/doitsujin/dxvk">DXVK</a> by Philip Rebohle translates DirectX 8/9/10/11 API calls to Vulkan, often providing better performance on modern GPUs with improved frame pacing and reduced CPU overhead.</p>
             <ul>
                 <li><strong>Best for:</strong> DX8-DX11 games with performance issues, shader stutter, or high CPU overhead</li>
-                <li><strong>Versions:</strong> 2.3 through 2.5.3</li>
+                <li><strong>Versions:</strong> 2.3 through 3.2.1. The card checks for new versions by itself and marks the newest <strong>(Latest)</strong></li>
                 <li><strong>DirectX Target:</strong> Auto-detect, D3D8, D3D9, D3D10, or D3D11</li>
             </ul>
 
@@ -295,8 +297,8 @@
             <p>Click the arrow to expand the advanced configuration panel after selecting a game:</p>
             <ul>
                 <li><strong>Performance HUD:</strong> Off, FPS Only, FPS + Frame Times, FPS + Memory, Full Stats</li>
-                <li><strong>Frame Rate Limit:</strong> Unlimited, 30, 60, 72, 90, 120, 144, 165, or 240 FPS</li>
-                <li><strong>VSync Override:</strong> Game Default, Force Off, Force On</li>
+                <li><strong>Frame Rate Limit:</strong> Unlimited, 30, 60, 72, 90, 120, 144, 165, or 240 FPS. Works in DirectX 8 and 9 games too</li>
+                <li><strong>VSync Override:</strong> Game Default, Force Off, Force On. Works in DirectX 8 and 9 games too</li>
                 <li><strong>Async Shader Compilation:</strong> Reduces stuttering by compiling shaders in background threads</li>
                 <li><strong>GPU Selection:</strong> Force DXVK to use a specific GPU (useful for multi-GPU systems)</li>
                 <li><strong>Compatibility Fixes:</strong>
@@ -307,6 +309,7 @@
                 </li>
                 <li><strong>Reset to Defaults</strong> and <strong>Save Config</strong> buttons for managing your settings</li>
             </ul>
+            <p>Options you set before <strong>Install to Game</strong> are used when it installs.</p>
 
             <div class="warning">
                 <strong>ReShade Note:</strong> If you have ReShade installed via DLL, you will need to reinstall it for Vulkan API after adding DXVK, since the game now renders through Vulkan instead of DirectX.
@@ -319,7 +322,7 @@
             <p><a href="https://github.com/HansKristian-Work/vkd3d-proton">VKD3D-Proton</a> translates DirectX 12 to Vulkan. Developed by Hans-Kristian Arntzen and maintained by Valve for Steam Deck/Proton, now usable on Windows.</p>
             <ul>
                 <li><strong>Best for:</strong> DX12 games where you want Vulkan-level control, or games with known DX12 issues on certain GPU drivers</li>
-                <li><strong>Versions:</strong> 2.11 through 2.13</li>
+                <li><strong>Versions:</strong> 2.11 through 3.2. The card checks for new versions by itself and marks the newest <strong>(Latest)</strong></li>
                 <li><strong>Architecture:</strong> Auto-detect, 64-bit (x64), or 32-bit (x86)</li>
                 <li><strong>Installs:</strong> <code>d3d12.dll</code> in the game folder</li>
             </ul>
@@ -340,9 +343,17 @@
             <ul>
                 <li><strong>Best for:</strong> Very old games (1990s-2000s) using DirectDraw, Direct3D 1-7, DirectX 8-9, or 3dfx Glide</li>
                 <li><strong>Benefits:</strong> Modern compatibility, resolution scaling, MSAA antialiasing, texture filtering, windowed mode, and ReShade support</li>
-                <li><strong>Versions:</strong> 2.84.1 through 2.86.5</li>
-                <li><strong>Target API:</strong> Auto-detect, DirectDraw/D3D1-7, DirectX 8, DirectX 9, or 3dfx Glide</li>
+                <li><strong>Versions:</strong> up to 2.87.6. The card checks for new versions by itself and marks the newest <strong>(Latest)</strong>. Old versions that can no longer be downloaded were taken off the list</li>
+                <li><strong>Target API:</strong> Auto-detect, DirectDraw/D3D1-7, DirectX 8, DirectX 9, or 3dfx Glide. DirectDraw games are found by themselves, and the <strong>Pick DirectX</strong> box has a <strong>DirectDraw</strong> button</li>
+                <li><strong>Defaults:</strong> The same as dgVoodoo2's own (Bilinear filtering, depth buffer "App driven")</li>
             </ul>
+
+            <h3>Games With Their Own dgVoodoo2 Settings</h3>
+            <p>Some GOG and Steam games come with their own dgVoodoo2 settings. GPU Selector keeps them and shows a yellow note. Click <strong>Save</strong> to use the card's settings instead.</p>
+
+            <div class="tip">
+                <strong>Depth3D shows no depth?</strong> In dgVoodoo2's own settings, open the <strong>DirectXExt</strong> tab and set <strong>Depth buffers</strong> to <strong>Force 24 bit as min</strong>.
+            </div>
 
             <h3>dgVoodoo2 Advanced Options</h3>
             <p>The advanced configuration panel has three tabs:</p>
@@ -363,7 +374,9 @@
             <p>Uses Wine's DirectX-to-OpenGL translation layer. Converts DirectX 1-11 calls to OpenGL.</p>
             <ul>
                 <li><strong>Best for:</strong> Games that have issues with DXVK, or when you need OpenGL output instead of Vulkan</li>
-                <li><strong>Versions:</strong> 7.8-staging through 11.1</li>
+                <li><strong>Versions:</strong> 7.8-staging through 11.23. The card checks for new versions by itself and marks the newest <strong>(Latest)</strong></li>
+                <li><strong>DirectX 10 games:</strong> Work now</li>
+                <li><strong>Safe install:</strong> If a copy fails, the game is put back. It won't change files while the game is running</li>
             </ul>
 
             <div class="note">
@@ -377,7 +390,8 @@
             <p>Translates OpenGL 1.0-4.6 to Vulkan using Mesa's Zink driver. This is the reverse direction of most translation layers, converting OpenGL to Vulkan rather than the other way around.</p>
             <ul>
                 <li><strong>Best for:</strong> OpenGL games where Vulkan may offer better driver performance</li>
-                <li><strong>Versions:</strong> Mesa 25.2.7 through 25.3.4</li>
+                <li><strong>Versions:</strong> Mesa 25.2.7 through 26.3.2. The card checks for new versions by itself and marks the newest <strong>(Latest)</strong></li>
+                <li><strong>Launchers:</strong> A game's own launcher screen keeps working with Zink</li>
             </ul>
 
             <div class="warning">
@@ -399,6 +413,10 @@
 
             <div class="tip">
                 <strong>Stacking Layers:</strong> You can combine translation layers. For example, dgVoodoo2 (old DX &rarr; D3D11) + DXVK (D3D11 &rarr; Vulkan) lets you run a very old game through Vulkan. Install dgVoodoo2 first, then DXVK.
+            </div>
+
+            <div class="note">
+                <strong>Games in Program Files:</strong> Windows may ask once for admin rights. Say yes and the install works. GPU Selector itself does not run as admin.
             </div>
         </div>
 
@@ -422,6 +440,9 @@
                 <li>The bypass only activates when <strong>ReShade is installed</strong> (or Inject Mode is enabled) <strong>AND</strong> REFramework is <strong>not</strong> present</li>
                 <li>If you have <a href="https://github.com/praydog/REFramework">REFramework</a> installed, the bypass defers to it instead</li>
                 <li>A <strong>Check for Update</strong> button lets you check for new REFramework releases</li>
+                <li>The bypass is put in place before a Steam or Epic launch starts the game. It also works for games you added yourself</li>
+                <li>If REFramework can't be put in place, a message tells you</li>
+                <li>Downloads are checked, and the build date is shown</li>
             </ul>
 
             <div class="tip">
